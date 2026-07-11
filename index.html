@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>NebulaUI — Android 7.1.2</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="device">
+  <div id="screen">
+
+    <!-- ===================== STATUS BAR ===================== -->
+    <div id="statusbar">
+      <div class="sb-left">
+        <span id="sb-clock">--:--</span>
+        <span class="sb-dot">•</span>
+        <span id="sb-notif-icons"></span>
+      </div>
+      <div class="sb-right">
+        <svg class="sb-icon sb-usb-icon" id="sb-usb-icon" viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5 1.4 1.4L5.8 12l3.6 3.6L8 17zm8 0l-1.4-1.4L18.2 12l-3.6-3.6L16 7l5 5-5 5z"/></svg>
+        <svg class="sb-icon" viewBox="0 0 24 24"><path d="M2 22h2v-4H2v4zm4 0h2v-8H6v8zm4 0h2v-12h-2v12zm4 0h2v-16h-2v16zm4 0h2V2h-2v20z"/></svg>
+        <svg class="sb-icon" viewBox="0 0 24 24"><path d="M2 8.82l2 2.18c2.83-2.83 6.55-4.36 8-4.36s5.17 1.53 8 4.36l2-2.18C18.44 5.32 15.34 3.66 12 3.66S5.56 5.32 2 8.82zm4 4.36l2 2.18c1.31-1.32 3-2.36 4-2.36s2.69 1.04 4 2.36l2-2.18c-2-2-4-3.36-6-3.36s-4 1.36-6 3.36zm4 4.37L12 20l2-2.45c-.55-.66-1.25-1.1-2-1.1s-1.45.44-2 1.1z"/></svg>
+        <div class="sb-battery">
+          <div class="sb-battery-fill" id="sb-battery-fill"></div>
+        </div>
+        <span id="sb-battery-pct">100%</span>
+      </div>
+
+      <!-- Zona gestur: kiri = Notification Center, kanan = Control Center -->
+      <div class="corner-zone corner-left" id="corner-left"></div>
+      <div class="corner-zone corner-right" id="corner-right"></div>
+    </div>
+
+    <!-- ===================== LOCK SCREEN ===================== -->
+    <div id="lockscreen">
+      <div class="lock-wallpaper"></div>
+      <div class="lock-content">
+        <div class="lock-clock" id="lock-clock">--:--</div>
+        <div class="lock-date" id="lock-date">Hari, Tanggal Bulan</div>
+        <div class="lock-hint">▲ Geser ke atas untuk membuka</div>
+      </div>
+      <div class="lock-swipe-zone" id="lock-swipe-zone"></div>
+    </div>
+
+    <!-- ===================== HOME SCREEN ===================== -->
+    <div id="homescreen">
+      <div class="home-wallpaper"></div>
+
+      <div class="home-widget">
+        <div class="google-bar">
+          <svg viewBox="0 0 48 48" class="g-logo"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h11.9c-.5 2.7-2.1 5-4.4 6.6v5.4h7.1c4.2-3.8 6.5-9.5 6.5-16.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.4c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.3-9H4.3v5.6C7.9 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.4c-.5-1.3-.7-2.7-.7-4.4s.3-3.1.7-4.4v-5.6H4.3C2.8 16.9 2 20.3 2 24s.8 7.1 2.3 10l7.4-5.6z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 7.9 6.9 4.3 14l7.4 5.6c1.8-5.2 6.6-8.9 12.3-8.9z"/></svg>
+          <span>Telusuri</span>
+          <svg class="mic-icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>
+        </div>
+      </div>
+
+      <div class="home-grid" id="home-grid"></div>
+
+      <div class="page-dots">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <div class="dock" id="dock"></div>
+    </div>
+
+    <!-- ===================== APP DRAWER (ColorOS style, live search) ===================== -->
+    <div id="app-drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-search-bar">
+        <svg viewBox="0 0 24 24" class="drawer-search-icon"><path d="M15.5 14h-.79l-.28-.27a6.47 6.47 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.47 6.47 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="drawer-search-input" placeholder="Cari aplikasi" autocomplete="off">
+      </div>
+      <div class="drawer-grid" id="drawer-grid"></div>
+      <div class="drawer-empty" id="drawer-empty">Aplikasi tidak ditemukan</div>
+    </div>
+
+    <!-- ===================== NOTIFICATION CENTER (kiri) ===================== -->
+    <div id="notif-center">
+      <div class="panel-handle"></div>
+      <div class="shade-header">
+        <span id="shade-clock">--:--</span>
+        <span id="shade-date">Hari, Tanggal</span>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </div>
+
+    <!-- ===================== CONTROL CENTER (kanan, HyperOS style) ===================== -->
+    <div id="control-center">
+      <div class="panel-handle"></div>
+      <div class="cc-grid">
+        <div class="cc-tile" id="cc-wifi">
+          <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C14.14 8.14 9.85 8.14 5 13z"/></svg>
+          <span class="cc-tile-label">Wi‑Fi</span>
+          <span class="cc-tile-sub" id="cc-wifi-sub">Aktif</span>
+        </div>
+        <div class="cc-tile" id="cc-data">
+          <svg viewBox="0 0 24 24"><path d="M2 22h2v-4H2v4zm4 0h2v-8H6v8zm4 0h2v-12h-2v12zm4 0h2v-16h-2v16zm4 0h2V2h-2v20z"/></svg>
+          <span class="cc-tile-label">Data Seluler</span>
+          <span class="cc-tile-sub" id="cc-data-sub">Aktif</span>
+        </div>
+      </div>
+
+      <div class="cc-slider-block">
+        <div class="cc-slider-row">
+          <svg viewBox="0 0 24 24" class="cc-slider-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <input type="range" id="cc-volume" class="cc-slider" min="0" max="100" value="70">
+        </div>
+        <div class="cc-slider-row">
+          <svg viewBox="0 0 24 24" class="cc-slider-icon"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c0-.55-.45-1-1-1s-1 .45-1 1zm18 0h2c0-.55-.45-1-1-1s-1 .45-1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06z"/></svg>
+          <input type="range" id="cc-brightness" class="cc-slider" min="10" max="100" value="80">
+        </div>
+      </div>
+
+      <div class="cc-music" id="cc-music">
+        <div class="cc-music-art"></div>
+        <div class="cc-music-info">
+          <div class="cc-music-title" id="cc-music-title">Nebula Drift</div>
+          <div class="cc-music-artist" id="cc-music-artist">Zen Waves</div>
+          <div class="cc-music-progress"><div class="cc-music-progress-fill" id="cc-music-progress-fill"></div></div>
+        </div>
+        <button class="cc-music-play" id="cc-music-play" aria-label="Putar/Jeda">
+          <svg viewBox="0 0 24 24" id="cc-music-play-icon"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== RECENT APPS ===================== -->
+    <div id="recents">
+      <div class="recents-header">
+        <button id="recents-clear-all" class="recents-clear-btn">Bersihkan Semua</button>
+      </div>
+      <div class="recents-empty" id="recents-empty">Tidak ada aplikasi baru-baru ini</div>
+      <div class="recents-cards" id="recents-cards"></div>
+    </div>
+
+    <!-- ===================== APP WINDOW (Settings / Kalkulator dst) ===================== -->
+    <div id="app-window">
+      <div class="app-window-titlebar">
+        <span id="app-window-title">Aplikasi</span>
+      </div>
+      <div class="app-window-body" id="app-window-body"></div>
+    </div>
+
+    <!-- ===================== NAVIGATION BAR ===================== -->
+    <div id="navbar">
+      <button class="nav-btn" id="nav-back" aria-label="Kembali">
+        <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="nav-btn" id="nav-home" aria-label="Beranda">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+      </button>
+      <button class="nav-btn" id="nav-recent" aria-label="Terkini">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ripple.js"></script>
+<script src="js/gestures.js"></script>
+<script src="js/statusbar.js"></script>
+<script src="js/lockscreen.js"></script>
+<script src="js/homescreen.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/controlcenter.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
